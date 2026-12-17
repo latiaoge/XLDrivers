@@ -1,0 +1,20 @@
+{
+  "workbuddy_api": {
+    "api_key": "",
+    "cli_path": "",
+    "node_path": "",
+    "model": "Hy4 flash",
+    "internet_env": "internal",
+    "workdir": "",
+    "timeout": 600,
+    "session_id": ""
+  },
+  "local_llm": {
+    "api_base": "http://127.0.0.1:11434/api/chat",
+    "api_key": "",
+    "language_model": "qwen3.5:9b",
+    "vision_model": "qwen3.5:9b",
+    "timeout": 8,
+    "keep_alive": "30m"
+  }
+}

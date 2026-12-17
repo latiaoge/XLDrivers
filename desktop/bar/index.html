@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 标题决定 Win32 窗口标题：server/ui_candidates.py 靠「小粒 · 麦克风」把它认作数字人悬浮层 -->
+  <title>小粒 · 麦克风</title>
+  <link rel="stylesheet" href="./bar.css" />
+</head>
+<body>
+  <main class="bar">
+    <!-- 唯一交互区：鼠标穿透由主进程按胶囊矩形动态开关 -->
+    <div id="pill" class="pill" role="button" aria-label="切换麦克风" title="点击或按空格键开始/结束说话">
+      <span class="mic" aria-hidden="true">
+        <svg class="ico ico-mic" viewBox="0 0 24 24">
+          <rect x="8.6" y="3" width="6.8" height="11.5" rx="3.4" fill="currentColor" />
+          <path d="M5.6 11.8a6.4 6.4 0 0 0 12.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 18.2V21M8.6 21h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="ico ico-stop" viewBox="0 0 24 24">
+          <rect x="7" y="7" width="10" height="10" rx="2.4" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="state" class="state">点击或按空格说话</span>
+    </div>
+
+    <!-- Skydive 式对话字幕：只读展示，不拦鼠标 -->
+    <div id="caps" class="caps">
+      <div id="note" class="cap note" hidden></div>
+      <div id="user" class="cap user" hidden></div>
+      <div id="reply" class="cap reply" hidden></div>
+    </div>
+  </main>
+  <script src="./bar.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小粒</title>
+  <script>
+    /* 跨文档 iframe 只有子页与宿主 color-scheme 一致时才真透明，
+       不一致浏览器会铺一层底板（宿主 light + 子页 dark = #121212 黑板）。
+       首帧就设好，别等 JS——否则先闪一块黑板。 */
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var t = p.get('theme') === 'light' ? 'light' : 'dark';
+      document.documentElement.style.colorScheme = t;
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="./host.css" />
+</head>
+<body class="mode-ball theme-dark">
+  <!-- iframe 只画人物，宿主 UI 由本页负责（见 host.css 注释） -->
+  <iframe id="avatar" title="avatar" allow="microphone; autoplay"></iframe>
+
+  <!-- 展开态面板：无背景底框、无边线，气泡/输入条直接透明浮在桌面上 -->
+  <div id="panel" class="panel hidden">
+    <div id="bubbles" class="bubbles"></div>
+    <!-- 四枚快问按钮（今日产出/谁在干活/机器/本周）已按需求移除 -->
+    <div class="input-row">
+      <!-- 麦克风已移到屏幕顶端中间的悬浮条（desktop/bar/），面板只留打字输入 -->
+      <input id="text" type="text" placeholder="输入消息…" autocomplete="off" />
+      <button id="send" class="send">↑</button>
+    </div>
+    <div class="panel-actions">
+      <button id="view-btn">头像</button>
+      <button id="interrupt">打断</button>
+      <button id="collapse">×</button>
+    </div>
+  </div>
+
+  <div id="drag-hint" class="drag-hint hidden"></div>
+
+  <script src="./host.js"></script>
+</body>
+</html>

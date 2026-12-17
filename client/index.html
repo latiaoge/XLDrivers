@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>XLDrivers</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      /* 嵌进主控页面时（?embed=1）在样式生效前挂好类名，
+         否则会先闪一下完整页面再缩成圆球。
+         color-scheme 也要在这一刻定：跨文档 iframe 的底板颜色取决于
+         "子页和宿主的 color-scheme 是否一致"，不一致浏览器就替我们铺一层
+         （dark 宿主 + light 子页 = 一块白板）。宿主把当前主题放在 theme= 上。 */
+      (function () {
+        var p = new URLSearchParams(location.search);
+        if (p.get('embed') !== '1') return;
+        var root = document.documentElement;
+        root.classList.add('embed');
+        root.classList.add(p.get('mode') === 'panel' ? 'panel' : 'ball');
+        root.style.colorScheme = p.get('theme') === 'light' ? 'light' : 'dark';
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="back">‹</span>
+          <span class="logo-dot"></span>
+          <div class="brand-text">
+            <div class="brand-name">XLDrivers</div>
+            <div class="brand-sub">形象与对话</div>
+          </div>
+        </div>
+        <div id="status" class="status-pill">加载中…</div>
+      </header>
+
+      <section class="stage-layout">
+        <aside class="col left">
+          <section class="card">
+            <h3 class="card-title">音量</h3>
+            <div class="voice">
+              <div class="ring" id="vol-ring">
+                <span id="vol-num">80</span>
+              </div>
+              <div class="voice-side">
+                <button id="vol-down" class="icon" title="减小音量">−</button>
+                <input id="vol" type="range" min="0" max="100" value="80" />
+                <button id="vol-up" class="icon" title="增大音量">＋</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3 class="card-title">背景</h3>
+            <div class="bg-grid">
+              <label class="field">
+                <span>模式</span>
+                <select id="bg-mode">
+                  <option value="blend">融合</option>
+                  <option value="original">原图</option>
+                  <option value="color">纯色</option>
+                  <option value="image">图片</option>
+                </select>
+              </label>
+              <input id="bg-color" type="color" value="#1b2430" title="纯色背景颜色" />
+              <button id="bg-image" class="ghost" title="选一张本地图片铺到人物身后">背景图</button>
+            </div>
+            <label class="field check">
+              <input id="key-on" type="checkbox" checked />
+              <span>色键抠像</span>
+            </label>
+            <div class="bg-grid">
+              <input id="key-color" type="color" value="#00b140" title="要抠掉的底色（绿幕/蓝幕）" />
+              <label class="field">
+                <span>容差</span>
+                <input id="key-tol" type="range" min="20" max="160" value="85" />
+              </label>
+            </div>
+          </section>
+        </aside>
+
+        <div class="stage-center">
+          <div class="portrait-glow"></div>
+          <div class="portrait-frame" data-view="head">
+            <canvas id="stage"></canvas>
+            <div id="subtitle" class="subtitle"></div>
+          </div>
+          <section class="card chat-card">
+            <h3 class="card-title">对话</h3>
+            <div class="chat-row">
+              <button id="mic" class="icon" title="点一下开始说话，说完再点一下">🎤</button>
+              <input id="text" type="text" placeholder="输入消息，或点麦克风说话" autocomplete="off" />
+              <button id="send">发送</button>
+            </div>
+            <div class="mini-row">
+              <button id="file" class="ghost" title="选一个本地音频文件驱动，只做推理，不走对话">音频文件</button>
+              <button id="stop" class="ghost">打断</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="col right">
+          <section class="card">
+            <h3 class="card-title">说明</h3>
+            <p class="hint">人物形象由训练好的脸卡与贴片模型决定；这里可以调对话、音量、背景与抠像，五官颜色和脸型不支持在线修改。</p>
+          </section>
+        </aside>
+      </section>
+
+      <nav class="toolbar">
+        <button id="tb-mic" class="icon" title="麦克风">🎤</button>
+        <button id="tb-file" class="icon" title="音频文件">🎵</button>
+        <button id="tb-stop" class="icon" title="打断">⏹</button>
+        <button id="tb-view" class="view-btn" title="切换全身 / 头像">头像</button>
+        <button id="tb-full" class="icon" title="全屏">⛶</button>
+      </nav>
+    </main>
+
+    <video id="source" class="hidden" playsinline muted preload="auto"></video>
+    <input id="audiofile" type="file" accept="audio/*" hidden />
+    <input id="bg-image-file" type="file" accept="image/*" hidden />
+
+    <div id="loading" class="loading">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <div id="loading-text">正在加载…</div>
+        <div class="loading-track"><div id="loading-fill" class="loading-fill"></div></div>
+        <div class="loading-tip">首次加载模型包，请稍后</div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

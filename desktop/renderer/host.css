@@ -1,0 +1,197 @@
+/* 宿主 UI：收起态 = 透明全身小人（无圆框/无底板）；
+   展开态 = 双击小人后浮出的透明面板（文字输入 + 聊天历史），无背景底框、无边线。
+   人物由 iframe 画（透明），气泡/输入条由宿主画，整窗背景透明能看见桌面。 */
+
+:root {
+  --accent: #00f2ff;
+  --text: #e8eeff;
+  --muted: #8a94b4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color: var(--text);
+  user-select: none;
+}
+
+/* 收起态：整窗都是全身小人，可拖可双击展开 */
+body.mode-ball {
+  cursor: grab;
+}
+
+body.mode-ball:active { cursor: grabbing; }
+
+/* iframe 铺满，只透出人物；不接鼠标，由宿主层统一处理拖动/穿透/双击 */
+#avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.hidden { display: none !important; }
+
+/* ---- 展开态面板：透明，无背景底框、无边线 ---- */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+}
+
+/* panel 态把人物 iframe 挪到右栏 216px，与左侧对话区错开 */
+body.mode-panel #avatar {
+  left: auto;
+  right: 2px;
+  width: 216px;
+  height: calc(100% - 6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+/* 对话内容宽度扣掉右栏人物区，直接浮在桌面上 */
+.bubbles, .input-row, .panel-actions {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 216px);
+}
+
+.bubbles {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  mask-image: linear-gradient(to bottom, transparent, #000 12px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px);
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+  background: rgba(12, 18, 30, 0.52);
+  border: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: rgba(0, 130, 156, 0.46);
+}
+
+.bubble.avatar {
+  align-self: flex-start;
+}
+
+.input-row,
+.panel-actions {
+  margin: 0 12px 10px;
+  display: flex;
+  gap: 6px;
+}
+
+/* 底部输入/按钮同样避开右栏人物区 */
+.input-row, .panel-actions { width: calc(100% - 216px - 24px); }
+
+.input-row {
+  align-items: center;
+  padding: 4px 2px;
+  background: transparent;
+  border: 0;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.input-row input::placeholder { color: var(--muted); }
+
+.input-row .send {
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 242, 255, 0.82);
+  color: #02040a;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panel-actions { justify-content: flex-end; }
+
+.panel-actions button {
+  padding: 5px 10px;
+  background: rgba(12, 18, 30, 0.5);
+  border: 0;
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 11px;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.panel-actions button:hover { background: rgba(0, 242, 255, 0.28); }
+
+.bubble.typing { color: var(--muted); letter-spacing: 2px; }
+
+.drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+body.theme-light {
+  --text: #16203a;
+  --muted: #4c5775;
+  --accent: #0088aa;
+}
+
+body.theme-light .bubble {
+  background: rgba(255, 255, 255, 0.72);
+  text-shadow: none;
+}
+
+body.theme-light .bubble.user {
+  background: rgba(0, 136, 170, 0.2);
+}
+
+body.theme-light .input-row input,
+body.theme-light .panel-actions button {
+  text-shadow: none;
+}
+
+body.theme-light .panel-actions button {
+  background: rgba(255, 255, 255, 0.72);
+}

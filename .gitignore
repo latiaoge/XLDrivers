@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Node / Electron
+desktop/node_modules/
+
+# Logs and runtime state
+logs/
+*.log
+desktop/state.json
+desktop/bar_pill.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

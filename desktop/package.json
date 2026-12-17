@@ -1,0 +1,13 @@
+{
+  "name": "xldrivers",
+  "version": "1.0.0",
+  "description": "XLDrivers（小粒桌面驱动）- Windows 桌面透明数字人宿主",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check renderer/host.js && node --check bar/bar.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
