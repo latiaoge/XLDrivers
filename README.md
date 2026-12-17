@@ -4,6 +4,17 @@
 
 [![主项目](https://img.shields.io/badge/主项目-AI--Sphere--Butler-blue)](https://github.com/latiaoge/AI-Sphere-Butler)
 [![数字人形象](https://img.shields.io/badge/数字人形象-LiveAvatar-green)](https://github.com/TigerHH6866/LiveAvatar)
+[![演示视频](https://img.shields.io/badge/演示视频-哔哩哔哩-00A1D6)](https://www.bilibili.com/video/BV1rDmdzaEM3)
+
+## 演示视频
+
+<p align="center">
+  <a href="https://www.bilibili.com/video/BV1rDmdzaEM3" title="在哔哩哔哩观看：小粒XLDrivers开源项目演示">
+    <img src="docs/screenshots/demo-video-cover.jpg" alt="小粒XLDrivers开源项目演示视频封面" width="70%" />
+  </a>
+</p>
+
+<p align="center"><sub>▶ <a href="https://www.bilibili.com/video/BV1rDmdzaEM3">哔哩哔哩：小粒XLDrivers开源项目演示</a>（约 2 分钟）—— 透明悬浮数字人在桌面上「接话」，WorkBuddy 在底层执行</sub></p>
 
 ## 界面预览
 
