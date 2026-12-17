@@ -8,11 +8,11 @@
 ## 界面预览
 
 <p align="center">
-  <img src="docs/screenshots/screenshot-1.png" alt="XLDrivers 透明全身数字人悬浮在 Windows 桌面上" width="49%" />
-  <img src="docs/screenshots/screenshot-2.png" alt="XLDrivers 顶部麦克风胶囊与透明全身数字人" width="49%" />
+  <img src="docs/screenshots/screenshot-1.png" alt="XLDrivers 收起态：透明全身数字人悬浮桌面与顶部麦克风胶囊" width="49%" />
+  <img src="docs/screenshots/screenshot-2.png" alt="XLDrivers 展开态：双击数字人展开透明无边框输入与聊天面板" width="49%" />
 </p>
 
-<p align="center"><sub>透明全身数字人「小粒」悬浮在桌面上，不遮挡工作窗口 · 屏幕顶部居中麦克风胶囊「点击或按 Ctrl 说话」 · 双击形象展开透明面板</sub></p>
+<p align="center"><sub>左：收起态 —— 透明全身数字人「小粒」悬浮桌面 + 顶部麦克风胶囊「点击或按 Ctrl 说话」 · 右：展开态 —— 双击形象出现透明无边框面板（输入消息 / 发送 / 停 / 打断）</sub></p>
 
 ## 与主项目的关系
 
