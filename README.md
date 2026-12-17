@@ -5,6 +5,15 @@
 [![主项目](https://img.shields.io/badge/主项目-AI--Sphere--Butler-blue)](https://github.com/latiaoge/AI-Sphere-Butler)
 [![数字人形象](https://img.shields.io/badge/数字人形象-LiveAvatar-green)](https://github.com/TigerHH6866/LiveAvatar)
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-1.png" alt="XLDrivers 透明全身数字人悬浮在 Windows 桌面上" width="49%" />
+  <img src="docs/screenshots/screenshot-2.png" alt="XLDrivers 顶部麦克风胶囊与透明全身数字人" width="49%" />
+</p>
+
+<p align="center"><sub>透明全身数字人「小粒」悬浮在桌面上，不遮挡工作窗口 · 屏幕顶部居中麦克风胶囊「点击或按 Ctrl 说话」 · 双击形象展开透明面板</sub></p>
+
 ## 与主项目的关系
 
 XLDrivers 是 [AI-Sphere-Butler](https://github.com/latiaoge/AI-Sphere-Butler) 的桌面端衍生项目。主项目描绘的是全场景 AI 全能管家「小粒」—— 跨设备、跨场景、能思考、能交流、能替主人办事；XLDrivers 负责把「小粒」真正落到 **Windows 桌面**上：
@@ -78,6 +87,7 @@ XLDrivers/
 │   └── config.json              # 对话大脑配置（已清空密钥，需自行填写）
 ├── models/                      # 口型模型、视觉模型、语音识别模型
 ├── assets/                      # 数字人形象素材（LiveAvatar）
+├── docs/screenshots/            # README 界面预览截图
 ├── tools/ffmpeg/                # 随包 ffmpeg（麦克风识别与 TTS 转码）
 ├── deploy-desktop.bat           # 一键部署/检查
 ├── start.bat                    # 仅启动浏览器端服务
